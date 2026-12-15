@@ -1,2 +1,2 @@
 # PythonExamen_EmmanuelExtrada
-Examen correspondiente al bloque 6 del curso Jva-Python ofrecido por Axity.
+Examen correspondiente al bloque 6 del curso Java-Python ofrecido por Axity.
