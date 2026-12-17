@@ -1,0 +1,436 @@
+<main class="pagina-devoluciones">
+
+  <header class="encabezado">
+
+    <div>
+
+      <a routerLink="/panel" class="enlace-volver">
+        ← Volver al panel
+      </a>
+
+      <h1>Administración de devoluciones</h1>
+
+      <p>
+        Finaliza rentas, registra el estado del vehículo
+        y consulta los importes finales.
+      </p>
+
+    </div>
+
+    <button
+      type="button"
+      class="boton-principal"
+      (click)="nuevaDevolucion()"
+      [disabled]="cargando() || guardando()"
+    >
+      + Nueva devolución
+    </button>
+
+  </header>
+
+  @if (mensajeError()) {
+
+    <div class="mensaje-error" role="alert">
+      {{ mensajeError() }}
+    </div>
+
+  }
+
+  @if (mensajeExito()) {
+
+    <div class="mensaje-exito" role="status">
+      {{ mensajeExito() }}
+    </div>
+
+  }
+
+  <section class="indicadores">
+
+    <article class="indicador">
+
+      <span>Rentas pendientes de devolución</span>
+
+      <strong>{{ rentasActivas().length }}</strong>
+
+    </article>
+
+    <article class="indicador">
+
+      <span>Devoluciones registradas</span>
+
+      <strong>{{ devoluciones().length }}</strong>
+
+    </article>
+
+  </section>
+
+  @if (ultimaDevolucion(); as resultado) {
+
+    <section class="tarjeta resultado">
+
+      <h2>Resumen de la devolución registrada</h2>
+
+      <div class="cuadricula-resumen">
+
+        <p>
+          <strong>Devolución:</strong>
+          {{ resultado.id }}
+        </p>
+
+        <p>
+          <strong>Renta:</strong>
+          {{ resultado.idRenta }}
+        </p>
+
+        <p>
+          <strong>Vehículo:</strong>
+          {{ resultado.placaVehiculo }}
+        </p>
+
+        <p>
+          <strong>Días de retraso:</strong>
+          {{ resultado.diasRetraso }}
+        </p>
+
+        <p>
+          <strong>Importe base:</strong>
+          {{ formatearMonto(resultado.importeBase) }}
+        </p>
+
+        <p>
+          <strong>Importe adicional:</strong>
+          {{ formatearMonto(resultado.importeAdicional) }}
+        </p>
+
+        <p>
+          <strong>Penalización:</strong>
+          {{ formatearMonto(resultado.penalizacion) }}
+        </p>
+
+        <p>
+          <strong>Estado del vehículo:</strong>
+          {{ resultado.estadoVehiculo }}
+        </p>
+
+      </div>
+
+      <div class="total-final">
+
+        <span>Importe total</span>
+
+        <strong>
+          {{ formatearMonto(resultado.importeTotal) }}
+        </strong>
+
+      </div>
+
+    </section>
+
+  }
+
+  @if (formularioVisible()) {
+
+    <section class="tarjeta">
+
+      <h2>Registrar devolución</h2>
+
+      <form
+        [formGroup]="formulario"
+        (ngSubmit)="confirmarDevolucion()"
+        novalidate
+      >
+
+        <div class="cuadricula-formulario">
+
+          <div class="campo">
+
+            <label for="renta">
+              Renta activa *
+            </label>
+
+            <select
+              id="renta"
+              formControlName="idRenta"
+            >
+
+              <option [ngValue]="0">
+                Selecciona una renta
+              </option>
+
+              @for (
+                renta of rentasActivas();
+                track renta.id
+              ) {
+
+                <option [ngValue]="renta.id">
+
+                  Renta {{ renta.id }}
+                  - {{ renta.nombreCliente }}
+                  - {{ renta.placaVehiculo }}
+
+                </option>
+
+              }
+
+            </select>
+
+          </div>
+
+          <div class="campo">
+
+            <label for="estadoVehiculo">
+              Estado del vehículo *
+            </label>
+
+            <select
+              id="estadoVehiculo"
+              formControlName="estadoVehiculo"
+            >
+
+              <option value="DISPONIBLE">
+                Disponible - Sin fallas
+              </option>
+
+              <option value="FUERA_DE_SERVICIO">
+                Fuera de servicio - Con fallas
+              </option>
+
+            </select>
+
+          </div>
+
+          <div class="campo campo-ancho">
+
+            <label for="observaciones">
+              Observaciones
+            </label>
+
+            <textarea
+              id="observaciones"
+              formControlName="observaciones"
+              maxlength="500"
+              rows="4"
+              placeholder="Describe el estado del vehículo al devolverlo"
+            ></textarea>
+
+            <small>
+              Máximo 500 caracteres.
+            </small>
+
+          </div>
+
+        </div>
+
+        @if (obtenerRentaSeleccionada(); as renta) {
+
+          <div class="resumen-renta">
+
+            <h3>Información de la renta</h3>
+
+            <p>
+              <strong>Cliente:</strong>
+              {{ renta.nombreCliente }}
+            </p>
+
+            <p>
+              <strong>Placa:</strong>
+              {{ renta.placaVehiculo }}
+            </p>
+
+            <p>
+              <strong>Días contratados:</strong>
+              {{ renta.diasContratados }}
+            </p>
+
+            <p>
+              <strong>Tarifa diaria:</strong>
+              {{ formatearMonto(renta.tarifaDiaria) }}
+            </p>
+
+            <p>
+              <strong>Importe base:</strong>
+              {{ formatearMonto(renta.importeBase) }}
+            </p>
+
+            <p class="aviso">
+              El importe adicional y las penalizaciones
+              serán calculados automáticamente por el servidor.
+            </p>
+
+          </div>
+
+        }
+
+        @if (
+          formulario.invalid &&
+          formulario.touched
+        ) {
+
+          <p class="ayuda-error">
+            Revisa que la información esté completa.
+          </p>
+
+        }
+
+        <div class="acciones">
+
+          <button
+            type="button"
+            class="boton-secundario"
+            (click)="cancelarFormulario()"
+            [disabled]="guardando()"
+          >
+            Cancelar
+          </button>
+
+          <button
+            type="submit"
+            class="boton-principal"
+            [disabled]="
+              guardando() ||
+              cargando() ||
+              rentasActivas().length === 0
+            "
+          >
+            {{
+              guardando()
+                ? 'Registrando...'
+                : 'Confirmar devolución'
+            }}
+          </button>
+
+        </div>
+
+      </form>
+
+    </section>
+
+  }
+
+  <section class="tarjeta">
+
+    <div class="encabezado-listado">
+
+      <div>
+
+        <h2>Historial de devoluciones</h2>
+
+        <p>
+          Consulta las devoluciones realizadas.
+        </p>
+
+      </div>
+
+      <button
+        type="button"
+        class="boton-secundario"
+        (click)="cargarDatos()"
+        [disabled]="cargando() || guardando()"
+      >
+        {{
+          cargando()
+            ? 'Actualizando...'
+            : 'Actualizar datos'
+        }}
+      </button>
+
+    </div>
+
+    @if (cargando()) {
+
+      <p class="estado-listado" role="status">
+        Consultando devoluciones...
+      </p>
+
+    } @else if (devoluciones().length === 0) {
+
+      <p class="estado-listado">
+        Todavía no hay devoluciones registradas.
+      </p>
+
+    } @else {
+
+      <div class="contenedor-tabla">
+
+        <table>
+
+          <thead>
+
+            <tr>
+              <th>ID</th>
+              <th>Renta</th>
+              <th>Vehículo</th>
+              <th>Fecha</th>
+              <th>Días de retraso</th>
+              <th>Importe adicional</th>
+              <th>Penalización</th>
+              <th>Total</th>
+              <th>Estado del vehículo</th>
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+            @for (
+              devolucion of devoluciones();
+              track devolucion.id
+            ) {
+
+              <tr>
+
+                <td>{{ devolucion.id }}</td>
+
+                <td>{{ devolucion.idRenta }}</td>
+
+                <td>{{ devolucion.placaVehiculo }}</td>
+
+                <td>{{ devolucion.fechaDevolucion | date:'yyyy-MM-dd HH:mm:ss':'UTC' }}</td>
+
+                <td>{{ devolucion.diasRetraso }}</td>
+
+                <td>
+                  {{ formatearMonto(devolucion.importeAdicional) }}
+                </td>
+
+                <td>
+                  {{ formatearMonto(devolucion.penalizacion) }}
+                </td>
+
+                <td>
+                  <strong>
+                    {{ formatearMonto(devolucion.importeTotal) }}
+                  </strong>
+                </td>
+
+                <td>
+
+                  <span
+                    class="estado"
+                    [class.disponible]="
+                      devolucion.estadoVehiculo === 'DISPONIBLE'
+                    "
+                    [class.fuera-servicio]="
+                      devolucion.estadoVehiculo === 'FUERA_DE_SERVICIO'
+                    "
+                  >
+                    {{ devolucion.estadoVehiculo }}
+                  </span>
+
+                </td>
+
+              </tr>
+
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    }
+
+  </section>
+
+</main>

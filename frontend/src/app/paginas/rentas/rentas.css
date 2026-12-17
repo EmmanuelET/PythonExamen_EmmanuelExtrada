@@ -1,0 +1,326 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #f1f5f9;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.pagina-rentas {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 28px;
+}
+
+.encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+
+  padding: 28px;
+
+  background: #142b50;
+  color: white;
+
+  border-radius: 14px;
+}
+
+.encabezado h1 {
+  margin: 14px 0 10px;
+  font-size: 26px;
+}
+
+.encabezado p {
+  margin: 0;
+  color: #cbd5e1;
+}
+
+.enlace-volver {
+  color: #bfdbfe;
+  text-decoration: none;
+}
+
+.indicadores {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.indicador {
+  padding: 24px;
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+.indicador span {
+  display: block;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.indicador strong {
+  display: block;
+  margin-top: 10px;
+  font-size: 30px;
+  color: #142b50;
+}
+
+.tarjeta {
+  margin-top: 26px;
+  padding: 28px;
+
+  background: white;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+}
+
+.tarjeta h2 {
+  margin-top: 0;
+  color: #14213d;
+}
+
+.cuadricula-formulario {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.campo {
+  min-width: 0;
+}
+
+.campo label {
+  display: block;
+  margin-bottom: 8px;
+
+  font-weight: 600;
+  color: #334155;
+  font-size: 14px;
+}
+
+input,
+select {
+  width: 100%;
+  height: 46px;
+  padding: 0 12px;
+
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+
+  color: #14213d;
+  background: white;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+}
+
+.resumen-renta {
+  margin-top: 25px;
+  padding: 22px;
+
+  background: #f8fafc;
+  border: 1px solid #dbeafe;
+  border-radius: 10px;
+}
+
+.resumen-renta h3 {
+  margin-top: 0;
+  color: #142b50;
+}
+
+.resumen-renta p {
+  color: #475569;
+}
+
+.importe {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  margin-top: 18px;
+  padding-top: 18px;
+
+  border-top: 1px solid #cbd5e1;
+}
+
+.importe span {
+  font-weight: 600;
+  color: #334155;
+}
+
+.importe strong {
+  color: #166534;
+  font-size: 26px;
+}
+
+button {
+  padding: 11px 16px;
+  border: none;
+  border-radius: 8px;
+
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #60a5fa;
+  outline-offset: 3px;
+}
+
+.boton-principal {
+  background: #2563eb;
+  color: white;
+}
+
+.boton-principal:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.boton-secundario {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.acciones {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.encabezado-listado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.encabezado-listado p {
+  color: #64748b;
+}
+
+.contenedor-tabla {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 950px;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 14px 12px;
+  text-align: left;
+
+  border-bottom: 1px solid #e2e8f0;
+
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+th {
+  background: #f8fafc;
+  color: #475569;
+}
+
+td {
+  color: #334155;
+}
+
+.estado {
+  display: inline-block;
+  padding: 7px 11px;
+  border-radius: 7px;
+
+  font-weight: 700;
+  font-size: 11px;
+}
+
+.activa {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.finalizada {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.mensaje-error,
+.mensaje-exito {
+  margin-top: 20px;
+  padding: 15px;
+
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.mensaje-error {
+  color: #991b1b;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}
+
+.mensaje-exito {
+  color: #166534;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+}
+
+.ayuda-error {
+  margin-top: 15px;
+  color: #b42318;
+  font-size: 13px;
+}
+
+.estado-listado {
+  padding: 25px;
+  color: #64748b;
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+
+  .pagina-rentas {
+    padding: 14px;
+  }
+
+  .encabezado,
+  .tarjeta {
+    padding: 20px;
+  }
+
+  .indicadores {
+    grid-template-columns: 1fr;
+  }
+
+  .cuadricula-formulario {
+    grid-template-columns: 1fr;
+  }
+
+  .encabezado h1 {
+    font-size: 22px;
+  }
+}

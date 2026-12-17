@@ -1,0 +1,346 @@
+<main class="pagina-vehiculos">
+
+  <header class="encabezado">
+
+    <div>
+      <a routerLink="/panel" class="enlace-volver">
+        ← Volver al panel
+      </a>
+
+      <h1>Administración de vehículos</h1>
+
+      <p>
+        Consulta el catálogo, las tarifas y
+        la disponibilidad de los vehículos.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="boton-principal"
+      (click)="nuevoVehiculo()"
+      [disabled]="guardando() || procesandoId() !== null"
+    >
+      + Nuevo vehículo
+    </button>
+
+  </header>
+
+  @if (mensajeError()) {
+    <div class="mensaje-error" role="alert">
+      {{ mensajeError() }}
+    </div>
+  }
+
+  @if (mensajeExito()) {
+    <div class="mensaje-exito" role="status">
+      {{ mensajeExito() }}
+    </div>
+  }
+
+  @if (formularioVisible()) {
+
+    <section class="tarjeta">
+
+      <h2>
+        {{ vehiculoEnEdicion() === null
+          ? 'Registrar vehículo'
+          : 'Editar vehículo' }}
+      </h2>
+
+      <form
+        [formGroup]="formulario"
+        (ngSubmit)="guardarVehiculo()"
+        novalidate
+      >
+
+        <div class="cuadricula-formulario">
+
+          <div class="campo">
+
+            <label for="placa">Placa *</label>
+
+            <input
+              id="placa"
+              type="text"
+              formControlName="placa"
+              maxlength="20"
+              placeholder="ABC123A"
+            />
+
+          </div>
+
+          <div class="campo">
+
+            <label for="marca">Marca *</label>
+
+            <input
+              id="marca"
+              type="text"
+              formControlName="marca"
+              maxlength="100"
+              placeholder="Nissan"
+            />
+
+          </div>
+
+          <div class="campo">
+
+            <label for="modelo">Modelo *</label>
+
+            <input
+              id="modelo"
+              type="text"
+              formControlName="modelo"
+              maxlength="100"
+              placeholder="March"
+            />
+
+          </div>
+
+          <div class="campo">
+
+            <label for="anio">Año *</label>
+
+            <input
+              id="anio"
+              type="number"
+              min="1900"
+              max="2100"
+              formControlName="anio"
+            />
+
+          </div>
+
+          <div class="campo">
+
+            <label for="color">Color *</label>
+
+            <input
+              id="color"
+              type="text"
+              formControlName="color"
+              maxlength="50"
+            />
+
+          </div>
+
+          <div class="campo">
+
+            <label for="categoria">Categoría *</label>
+
+            <select
+              id="categoria"
+              formControlName="idCategoria"
+            >
+              <option [ngValue]="0">
+                Selecciona una categoría
+              </option>
+
+              @for (categoria of categorias(); track categoria.id) {
+                <option [ngValue]="categoria.id">
+                  {{ categoria.nombre }}
+                </option>
+              }
+
+            </select>
+
+          </div>
+
+          <div class="campo">
+
+            <label for="tarifa">Tarifa diaria (MXN) *</label>
+
+            <input
+              id="tarifa"
+              type="number"
+              min="0.01"
+              max="99999999.99"
+              step="0.01"
+              formControlName="tarifaDiaria"
+            />
+
+          </div>
+
+        </div>
+
+        @if (formulario.invalid && formulario.touched) {
+          <p class="ayuda-error">
+            Revisa que los datos estén completos y sean válidos.
+          </p>
+        }
+
+        <div class="acciones">
+
+          <button
+            type="button"
+            class="boton-secundario"
+            (click)="cancelarFormulario()"
+            [disabled]="guardando()"
+          >
+            Cancelar
+          </button>
+
+          <button
+            type="submit"
+            class="boton-principal"
+            [disabled]="guardando() || categorias().length === 0"
+          >
+            {{ guardando() ? 'Guardando...' : 'Guardar vehículo' }}
+          </button>
+
+        </div>
+
+      </form>
+
+    </section>
+
+  }
+
+  <section class="tarjeta">
+
+    <div class="encabezado-listado">
+
+      <div>
+        <h2>Catálogo de vehículos</h2>
+        <p>Se muestran los vehículos activos.</p>
+      </div>
+
+      <button
+        type="button"
+        class="boton-secundario"
+        (click)="cargarVehiculos()"
+        [disabled]="cargando()"
+      >
+        {{ cargando() ? 'Actualizando...' : 'Actualizar lista' }}
+      </button>
+
+    </div>
+
+    @if (cargando()) {
+
+      <p role="status">Cargando vehículos...</p>
+
+    } @else if (vehiculos().length === 0) {
+
+      <p>No hay vehículos activos para mostrar.</p>
+
+    } @else {
+
+      <div class="contenedor-tabla">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Vehículo</th>
+              <th>Placa</th>
+              <th>Año</th>
+              <th>Color</th>
+              <th>Categoría</th>
+              <th>Tarifa diaria</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            @for (vehiculo of vehiculos(); track vehiculo.id) {
+
+              <tr>
+
+                <td>{{ vehiculo.id }}</td>
+
+                <td>
+                  <strong>
+                    {{ vehiculo.marca }} {{ vehiculo.modelo }}
+                  </strong>
+                </td>
+
+                <td>{{ vehiculo.placa }}</td>
+
+                <td>{{ vehiculo.anio }}</td>
+
+                <td>{{ vehiculo.color }}</td>
+
+                <td>{{ vehiculo.categoria }}</td>
+
+                <td>
+                  {{ formatearMonto(vehiculo.tarifaDiaria) }}
+                </td>
+
+                <td>
+
+                  <span
+                    class="estado"
+                    [class.disponible]="vehiculo.estado === 'DISPONIBLE'"
+                    [class.rentado]="vehiculo.estado === 'RENTADO'"
+                    [class.fuera-servicio]="vehiculo.estado === 'FUERA_DE_SERVICIO'"
+                  >
+                    {{ vehiculo.estado }}
+                  </span>
+
+                </td>
+
+                <td>
+
+                  <div class="acciones-tabla">
+
+                    <button
+                      type="button"
+                      class="boton-editar"
+                      (click)="editarVehiculo(vehiculo)"
+                      [disabled]="
+                        vehiculo.estado === 'RENTADO' ||
+                        guardando() ||
+                        procesandoId() !== null
+                      "
+                    >
+                      Editar
+                    </button>
+
+                    <button
+                      type="button"
+                      class="boton-estado"
+                      (click)="cambiarEstado(vehiculo)"
+                      [disabled]="
+                        vehiculo.estado === 'RENTADO' ||
+                        procesandoId() !== null
+                      "
+                    >
+                      Cambiar estado
+                    </button>
+
+                    <button
+                      type="button"
+                      class="boton-desactivar"
+                      (click)="desactivarVehiculo(vehiculo)"
+                      [disabled]="
+                        vehiculo.estado === 'RENTADO' ||
+                        procesandoId() !== null
+                      "
+                    >
+                      Desactivar
+                    </button>
+
+                  </div>
+
+                </td>
+
+              </tr>
+
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    }
+
+  </section>
+
+</main>

@@ -1,0 +1,303 @@
+<main class="pagina-clientes">
+
+  <header class="encabezado">
+
+    <div>
+      <a routerLink="/panel" class="enlace-volver">
+        ← Volver al panel
+      </a>
+
+      <h1>Administración de clientes</h1>
+
+      <p>
+        Registra, consulta y administra los clientes
+        del sistema de renta de vehículos.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="boton-principal"
+      (click)="nuevoCliente()"
+      [disabled]="guardando() || desactivandoId() !== null"
+    >
+      + Nuevo cliente
+    </button>
+
+  </header>
+
+  @if (mensajeError()) {
+    <div class="mensaje-error" role="alert">
+      {{ mensajeError() }}
+    </div>
+  }
+
+  @if (mensajeExito()) {
+    <div class="mensaje-exito" role="status">
+      {{ mensajeExito() }}
+    </div>
+  }
+
+  @if (formularioVisible()) {
+
+    <section class="tarjeta-formulario">
+
+      <h2>
+        @if (clienteEnEdicion() === null) {
+          Registrar cliente
+        } @else {
+          Editar cliente
+        }
+      </h2>
+
+      <form
+        [formGroup]="formulario"
+        (ngSubmit)="guardarCliente()"
+        novalidate
+      >
+
+        <div class="cuadricula-formulario">
+
+          <div class="campo">
+
+            <label for="nombreCompleto">
+              Nombre completo *
+            </label>
+
+            <input
+              id="nombreCompleto"
+              type="text"
+              formControlName="nombreCompleto"
+              maxlength="150"
+              placeholder="Nombre y apellidos"
+            />
+
+            @if (
+              formulario.controls.nombreCompleto.invalid &&
+              formulario.controls.nombreCompleto.touched
+            ) {
+              <small class="error-campo">
+                Ingresa un nombre válido.
+              </small>
+            }
+
+          </div>
+
+          <div class="campo">
+
+            <label for="telefono">
+              Teléfono *
+            </label>
+
+            <input
+              id="telefono"
+              type="tel"
+              formControlName="telefono"
+              maxlength="10"
+              inputmode="numeric"
+              placeholder="10 dígitos"
+            />
+
+            @if (
+              formulario.controls.telefono.invalid &&
+              formulario.controls.telefono.touched
+            ) {
+              <small class="error-campo">
+                El teléfono debe contener exactamente 10 dígitos.
+              </small>
+            }
+
+          </div>
+
+          <div class="campo">
+
+            <label for="fechaNacimiento">
+              Fecha de nacimiento *
+            </label>
+
+            <input
+              id="fechaNacimiento"
+              type="date"
+              [max]="fechaMaxima"
+              formControlName="fechaNacimiento"
+            />
+
+            @if (
+              formulario.controls.fechaNacimiento.invalid &&
+              formulario.controls.fechaNacimiento.touched
+            ) {
+              <small class="error-campo">
+                Selecciona la fecha de nacimiento.
+              </small>
+            }
+
+          </div>
+
+          <div class="campo campo-ancho">
+
+            <label for="direccion">
+              Dirección *
+            </label>
+
+            <input
+              id="direccion"
+              type="text"
+              formControlName="direccion"
+              maxlength="255"
+              placeholder="Calle, número, colonia y ciudad"
+            />
+
+            @if (
+              formulario.controls.direccion.invalid &&
+              formulario.controls.direccion.touched
+            ) {
+              <small class="error-campo">
+                La dirección es obligatoria.
+              </small>
+            }
+
+          </div>
+
+        </div>
+
+        <div class="acciones-formulario">
+
+          <button
+            type="button"
+            class="boton-secundario"
+            (click)="cancelarFormulario()"
+            [disabled]="guardando()"
+          >
+            Cancelar
+          </button>
+
+          <button
+            type="submit"
+            class="boton-principal"
+            [disabled]="guardando()"
+          >
+            @if (guardando()) {
+              Guardando...
+            } @else {
+              Guardar cliente
+            }
+          </button>
+
+        </div>
+
+      </form>
+
+    </section>
+
+  }
+
+  <section class="tarjeta-listado">
+
+    <div class="encabezado-listado">
+
+      <div>
+        <h2>Clientes registrados</h2>
+        <p>Se muestran únicamente los clientes activos.</p>
+      </div>
+
+      <button
+        type="button"
+        class="boton-secundario"
+        (click)="cargarClientes()"
+        [disabled]="cargando()"
+      >
+        {{ cargando() ? 'Actualizando...' : 'Actualizar lista' }}
+      </button>
+
+    </div>
+
+    @if (cargando()) {
+
+      <p class="estado-listado" role="status">
+        Cargando clientes...
+      </p>
+
+    } @else if (clientes().length === 0) {
+
+      <p class="estado-listado">
+        No hay clientes para mostrar.
+      </p>
+
+    } @else {
+
+      <div class="contenedor-tabla">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre completo</th>
+              <th>Teléfono</th>
+              <th>Fecha de nacimiento</th>
+              <th>Dirección</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            @for (cliente of clientes(); track cliente.id) {
+
+              <tr>
+
+                <td>{{ cliente.id }}</td>
+
+                <td class="nombre-cliente">
+                  {{ cliente.nombreCompleto }}
+                </td>
+
+                <td>{{ cliente.telefono }}</td>
+
+                <td>{{ cliente.fechaNacimiento }}</td>
+
+                <td>{{ cliente.direccion }}</td>
+
+                <td>
+
+                  <div class="acciones-tabla">
+
+                    <button
+                      type="button"
+                      class="boton-editar"
+                      (click)="editarCliente(cliente)"
+                      [disabled]="guardando() || desactivandoId() !== null"
+                    >
+                      Editar
+                    </button>
+
+                    <button
+                      type="button"
+                      class="boton-desactivar"
+                      (click)="desactivarCliente(cliente)"
+                      [disabled]="guardando() || desactivandoId() !== null"
+                    >
+                      {{ desactivandoId() === cliente.id
+                        ? 'Desactivando...'
+                        : 'Desactivar' }}
+                    </button>
+
+                  </div>
+
+                </td>
+
+              </tr>
+
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    }
+
+  </section>
+
+</main>

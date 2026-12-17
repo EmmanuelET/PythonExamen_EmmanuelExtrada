@@ -1,0 +1,36 @@
+# Java y Maven
+target/
+*.class
+*.jar
+*.war
+
+# Angular y Node.js
+node_modules/
+dist/
+.angular/
+coverage/
+
+# Entorno de desarrollo
+.vscode/
+.idea/
+
+# Archivos temporales
+*.log
+*.tmp
+
+# Credenciales y variables locales
+.env
+.env.*
+!.env.example
+
+# Claves privadas y archivos sensibles
+*.pem
+*.key
+id_rsa
+id_ed25519
+*.p12
+*.pfx
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db

@@ -1,0 +1,376 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #f1f5f9;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.pagina-devoluciones {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 28px;
+}
+
+.encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+
+  padding: 28px;
+
+  background: #142b50;
+  color: white;
+
+  border-radius: 14px;
+}
+
+.encabezado h1 {
+  margin: 14px 0 10px;
+  font-size: 26px;
+}
+
+.encabezado p {
+  margin: 0;
+  color: #cbd5e1;
+  line-height: 1.6;
+}
+
+.enlace-volver {
+  color: #bfdbfe;
+  text-decoration: none;
+}
+
+.indicadores {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.indicador {
+  padding: 24px;
+
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.indicador span {
+  display: block;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.indicador strong {
+  display: block;
+  margin-top: 10px;
+
+  color: #142b50;
+  font-size: 30px;
+}
+
+.tarjeta {
+  margin-top: 26px;
+  padding: 28px;
+
+  background: white;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+}
+
+.tarjeta h2 {
+  margin-top: 0;
+  color: #14213d;
+}
+
+.cuadricula-formulario {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.campo {
+  min-width: 0;
+}
+
+.campo-ancho {
+  grid-column: 1 / -1;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+
+  color: #334155;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+select,
+textarea {
+  width: 100%;
+  padding: 12px;
+
+  background: white;
+  color: #14213d;
+
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+select {
+  height: 46px;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+  font-family: inherit;
+}
+
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+}
+
+.campo small {
+  display: block;
+  margin-top: 7px;
+  color: #64748b;
+}
+
+.resumen-renta {
+  margin-top: 25px;
+  padding: 22px;
+
+  background: #f8fafc;
+  border: 1px solid #dbeafe;
+  border-radius: 10px;
+}
+
+.resumen-renta h3 {
+  margin-top: 0;
+  color: #142b50;
+}
+
+.resumen-renta p {
+  color: #475569;
+}
+
+.resumen-renta .aviso {
+  margin-top: 20px;
+  padding: 13px;
+
+  background: #eff6ff;
+  color: #1d4ed8;
+
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+button {
+  padding: 11px 16px;
+  border: none;
+  border-radius: 8px;
+
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #60a5fa;
+  outline-offset: 3px;
+}
+
+.boton-principal {
+  background: #2563eb;
+  color: white;
+}
+
+.boton-principal:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.boton-secundario {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.acciones {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.encabezado-listado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.encabezado-listado p {
+  color: #64748b;
+}
+
+.contenedor-tabla {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 1100px;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 14px 12px;
+  text-align: left;
+
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+th {
+  background: #f8fafc;
+  color: #475569;
+}
+
+td {
+  color: #334155;
+}
+
+.estado {
+  display: inline-block;
+  padding: 7px 10px;
+
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.disponible {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.fuera-servicio {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.resultado {
+  border-color: #bbf7d0;
+}
+
+.cuadricula-resumen {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cuadricula-resumen p {
+  color: #334155;
+  font-size: 14px;
+}
+
+.total-final {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  margin-top: 20px;
+  padding-top: 20px;
+
+  border-top: 1px solid #cbd5e1;
+}
+
+.total-final span {
+  color: #334155;
+  font-weight: 700;
+}
+
+.total-final strong {
+  color: #166534;
+  font-size: 28px;
+}
+
+.mensaje-error,
+.mensaje-exito {
+  margin-top: 20px;
+  padding: 15px;
+
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.mensaje-error {
+  color: #991b1b;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}
+
+.mensaje-exito {
+  color: #166534;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+}
+
+.ayuda-error {
+  margin-top: 15px;
+  color: #b42318;
+  font-size: 13px;
+}
+
+.estado-listado {
+  padding: 25px;
+  text-align: center;
+  color: #64748b;
+}
+
+@media (max-width: 700px) {
+
+  .pagina-devoluciones {
+    padding: 14px;
+  }
+
+  .encabezado,
+  .tarjeta {
+    padding: 20px;
+  }
+
+  .indicadores,
+  .cuadricula-formulario,
+  .cuadricula-resumen {
+    grid-template-columns: 1fr;
+  }
+
+  .campo-ancho {
+    grid-column: auto;
+  }
+
+  .encabezado h1 {
+    font-size: 22px;
+  }
+}

@@ -1,0 +1,116 @@
+<main class="pagina-acceso">
+
+  <section class="tarjeta-acceso">
+
+    <div class="marca">
+      <div class="icono-marca">RV</div>
+
+      <div>
+        <h1>RentaVehículos</h1>
+        <p>Sistema de gestión de vehículos</p>
+      </div>
+    </div>
+
+    <div class="encabezado">
+      <h2>Bienvenido</h2>
+
+      <p>
+        Ingresa tus credenciales para acceder
+        al sistema.
+      </p>
+    </div>
+
+    <form
+      [formGroup]="formulario"
+      (ngSubmit)="iniciarSesion()"
+      novalidate
+    >
+
+      <div class="campo">
+
+        <label for="numeroEmpleado">
+          Número de empleado
+        </label>
+
+        <input
+          id="numeroEmpleado"
+          type="text"
+          formControlName="numeroEmpleado"
+          placeholder="Ingresa tu número de empleado"
+          autocomplete="username"
+          maxlength="30"
+        />
+
+        @if (
+          formulario.controls.numeroEmpleado.invalid &&
+          formulario.controls.numeroEmpleado.touched
+        ) {
+          <small class="error-campo">
+            El número de empleado es obligatorio.
+          </small>
+        }
+
+      </div>
+
+      <div class="campo">
+
+        <label for="contrasena">
+          Contraseña
+        </label>
+
+        <input
+          id="contrasena"
+          type="password"
+          formControlName="contrasena"
+          placeholder="Ingresa tu contraseña"
+          autocomplete="current-password"
+        />
+
+        @if (
+          formulario.controls.contrasena.invalid &&
+          formulario.controls.contrasena.touched
+        ) {
+          <small class="error-campo">
+            La contraseña es obligatoria.
+          </small>
+        }
+
+      </div>
+
+      @if (mensajeError()) {
+
+        <div
+          class="mensaje-error"
+          role="alert"
+        >
+          {{ mensajeError() }}
+        </div>
+
+      }
+
+      <button
+        type="submit"
+        [disabled]="cargando()"
+      >
+        @if (cargando()) {
+          Validando credenciales...
+        } @else {
+          Iniciar sesión
+        }
+      </button>
+
+    </form>
+
+    <div class="pie">
+      <p>
+        Acceso exclusivo para empleados autorizados
+      </p>
+
+      <span>
+        Sistema de Renta de Vehículos
+      </span>
+    </div>
+
+  </section>
+
+</main>

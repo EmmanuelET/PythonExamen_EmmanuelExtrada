@@ -1,0 +1,187 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.pagina-acceso {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+
+  background:
+    linear-gradient(135deg, #0b1736, #173b70);
+}
+
+.tarjeta-acceso {
+  width: 100%;
+  max-width: 440px;
+  padding: 42px 36px;
+  box-sizing: border-box;
+
+  background: #ffffff;
+  border-radius: 18px;
+
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  margin-bottom: 36px;
+}
+
+.icono-marca {
+  width: 52px;
+  height: 52px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 14px;
+  background: #173b70;
+
+  color: white;
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.marca h1 {
+  margin: 0;
+  color: #14213d;
+  font-size: 22px;
+}
+
+.marca p {
+  margin: 5px 0 0;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.encabezado {
+  margin-bottom: 30px;
+}
+
+.encabezado h2 {
+  margin: 0 0 10px;
+  font-size: 27px;
+  color: #14213d;
+}
+
+.encabezado p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #64748b;
+}
+
+.campo {
+  margin-bottom: 22px;
+}
+
+label {
+  display: block;
+  margin-bottom: 9px;
+
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+}
+
+input {
+  width: 100%;
+  height: 46px;
+
+  padding: 0 14px;
+  box-sizing: border-box;
+
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+
+  color: #14213d;
+  font-size: 14px;
+  background: #ffffff;
+
+  transition: border-color 0.2s;
+}
+
+input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+button {
+  width: 100%;
+  height: 48px;
+
+  margin-top: 8px;
+
+  border: 0;
+  border-radius: 9px;
+
+  background: #174ea6;
+  color: white;
+
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: #123d83;
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+button:focus-visible {
+  outline: 3px solid #60a5fa;
+  outline-offset: 3px;
+}
+
+.error-campo {
+  display: block;
+  margin-top: 7px;
+  color: #b42318;
+  font-size: 12px;
+}
+
+.mensaje-error {
+  padding: 12px;
+  margin-bottom: 18px;
+
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+
+  color: #991b1b;
+  font-size: 13px;
+}
+
+.pie {
+  margin-top: 32px;
+  text-align: center;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.pie span {
+  display: block;
+  margin-top: 8px;
+}
+
+@media (max-width: 480px) {
+  .tarjeta-acceso {
+    padding: 30px 22px;
+  }
+}

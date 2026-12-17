@@ -1,0 +1,370 @@
+<main class="pagina-rentas">
+
+  <header class="encabezado">
+
+    <div>
+
+      <a routerLink="/panel" class="enlace-volver">
+        ← Volver al panel
+      </a>
+
+      <h1>Administración de rentas</h1>
+
+      <p>
+        Registra rentas y consulta las operaciones
+        del sistema.
+      </p>
+
+    </div>
+
+    <button
+      type="button"
+      class="boton-principal"
+      (click)="nuevaRenta()"
+      [disabled]="cargando() || guardando()"
+    >
+      + Nueva renta
+    </button>
+
+  </header>
+
+  @if (mensajeError()) {
+
+    <div class="mensaje-error" role="alert">
+      {{ mensajeError() }}
+    </div>
+
+  }
+
+  @if (mensajeExito()) {
+
+    <div class="mensaje-exito" role="status">
+      {{ mensajeExito() }}
+    </div>
+
+  }
+
+  <section class="indicadores">
+
+    <article class="indicador">
+
+      <span>Total de rentas</span>
+
+      <strong>{{ totalRentas() }}</strong>
+
+    </article>
+
+    <article class="indicador">
+
+      <span>Rentas activas</span>
+
+      <strong>{{ totalActivas() }}</strong>
+
+    </article>
+
+    <article class="indicador">
+
+      <span>Vehículos disponibles</span>
+
+      <strong>{{ vehiculosDisponibles().length }}</strong>
+
+    </article>
+
+  </section>
+
+  @if (formularioVisible()) {
+
+    <section class="tarjeta">
+
+      <h2>Registrar nueva renta</h2>
+
+      <form
+        [formGroup]="formulario"
+        (ngSubmit)="registrarRenta()"
+        novalidate
+      >
+
+        <div class="cuadricula-formulario">
+
+          <div class="campo">
+
+            <label for="cliente">
+              Cliente *
+            </label>
+
+            <select
+              id="cliente"
+              formControlName="idCliente"
+            >
+
+              <option [ngValue]="0">
+                Selecciona un cliente
+              </option>
+
+              @for (cliente of clientes(); track cliente.id) {
+
+                <option [ngValue]="cliente.id">
+                  {{ cliente.nombreCompleto }}
+                </option>
+
+              }
+
+            </select>
+
+          </div>
+
+          <div class="campo">
+
+            <label for="vehiculo">
+              Vehículo disponible *
+            </label>
+
+            <select
+              id="vehiculo"
+              formControlName="idVehiculo"
+            >
+
+              <option [ngValue]="0">
+                Selecciona un vehículo
+              </option>
+
+              @for (
+                vehiculo of vehiculosDisponibles();
+                track vehiculo.id
+              ) {
+
+                <option [ngValue]="vehiculo.id">
+
+                  {{ vehiculo.marca }}
+                  {{ vehiculo.modelo }}
+                  - {{ vehiculo.placa }}
+
+                </option>
+
+              }
+
+            </select>
+
+          </div>
+
+          <div class="campo">
+
+            <label for="dias">
+              Días contratados *
+            </label>
+
+            <input
+              id="dias"
+              type="number"
+              min="1"
+              max="365"
+              step="1"
+              formControlName="diasContratados"
+            />
+
+          </div>
+
+        </div>
+
+        @if (
+          formulario.invalid &&
+          formulario.touched
+        ) {
+
+          <p class="ayuda-error">
+            Selecciona un cliente, un vehículo disponible
+            y una duración válida.
+          </p>
+
+        }
+
+        <div class="resumen-renta">
+
+          <h3>Resumen estimado</h3>
+
+          @if (obtenerVehiculoSeleccionado(); as vehiculo) {
+
+            <p>
+              <strong>Vehículo:</strong>
+              {{ vehiculo.marca }}
+              {{ vehiculo.modelo }}
+            </p>
+
+            <p>
+              <strong>Tarifa diaria:</strong>
+              {{ formatearMonto(vehiculo.tarifaDiaria) }}
+            </p>
+
+            <p>
+              <strong>Días:</strong>
+              {{ formulario.controls.diasContratados.value }}
+            </p>
+
+            <div class="importe">
+
+              <span>Importe estimado</span>
+
+              <strong>
+                {{ formatearMonto(calcularImporteEstimado()) }}
+              </strong>
+
+            </div>
+
+          } @else {
+
+            <p>
+              Selecciona un vehículo para consultar
+              el importe estimado.
+            </p>
+
+          }
+
+        </div>
+
+        <div class="acciones">
+
+          <button
+            type="button"
+            class="boton-secundario"
+            (click)="cancelarFormulario()"
+            [disabled]="guardando()"
+          >
+            Cancelar
+          </button>
+
+          <button
+            type="submit"
+            class="boton-principal"
+            [disabled]="
+              guardando() ||
+              cargando() ||
+              clientes().length === 0 ||
+              vehiculosDisponibles().length === 0
+            "
+          >
+            {{
+              guardando()
+                ? 'Registrando...'
+                : 'Confirmar renta'
+            }}
+          </button>
+
+        </div>
+
+      </form>
+
+    </section>
+
+  }
+
+  <section class="tarjeta">
+
+    <div class="encabezado-listado">
+
+      <div>
+
+        <h2>Rentas registradas</h2>
+
+        <p>
+          Historial de operaciones realizadas.
+        </p>
+
+      </div>
+
+      <button
+        type="button"
+        class="boton-secundario"
+        (click)="cargarDatos()"
+        [disabled]="cargando() || guardando()"
+      >
+        {{
+          cargando()
+            ? 'Actualizando...'
+            : 'Actualizar datos'
+        }}
+      </button>
+
+    </div>
+
+    @if (cargando()) {
+
+      <p class="estado-listado" role="status">
+        Consultando rentas...
+      </p>
+
+    } @else if (rentas().length === 0) {
+
+      <p class="estado-listado">
+        Todavía no hay rentas registradas.
+      </p>
+
+    } @else {
+
+      <div class="contenedor-tabla">
+
+        <table>
+
+          <thead>
+
+            <tr>
+              <th>ID</th>
+              <th>Cliente</th>
+              <th>Placa</th>
+              <th>Inicio</th>
+              <th>Devolución prevista</th>
+              <th>Días</th>
+              <th>Importe base</th>
+              <th>Estado</th>
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+            @for (renta of rentas(); track renta.id) {
+
+              <tr>
+
+                <td>{{ renta.id }}</td>
+
+                <td>{{ renta.nombreCliente }}</td>
+
+                <td>{{ renta.placaVehiculo }}</td>
+
+                <td>{{ renta.fechaInicio | date:'yyyy-MM-dd HH:mm:ss':'UTC' }}</td>
+
+                <td>{{ renta.fechaPrevistaDevolucion | date:'yyyy-MM-dd HH:mm:ss':'UTC' }}</td>
+
+                <td>{{ renta.diasContratados }}</td>
+
+                <td>
+                  {{ formatearMonto(renta.importeBase) }}
+                </td>
+
+                <td>
+
+                  <span
+                    class="estado"
+                    [class.activa]="renta.estado === 'ACTIVA'"
+                    [class.finalizada]="renta.estado === 'FINALIZADA'"
+                  >
+                    {{ renta.estado }}
+                  </span>
+
+                </td>
+
+              </tr>
+
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    }
+
+  </section>
+
+</main>

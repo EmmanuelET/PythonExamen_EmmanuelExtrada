@@ -1,0 +1,320 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #f1f5f9;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.contenedor-panel {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 28px;
+}
+
+.encabezado-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+
+  padding: 26px 30px;
+
+  background: #142b50;
+  border-radius: 14px;
+
+  color: white;
+}
+
+.marca-panel {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 55px;
+  height: 55px;
+
+  border-radius: 12px;
+  background: #2563eb;
+
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.encabezado-panel h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.encabezado-panel p {
+  margin: 7px 0 0;
+  color: #cbd5e1;
+}
+
+button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+button:focus-visible {
+  outline: 3px solid #60a5fa;
+  outline-offset: 3px;
+}
+
+.boton-salir {
+  background: white;
+  color: #173b70;
+}
+
+.bienvenida {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+
+  margin-top: 26px;
+  padding: 28px;
+
+  background: white;
+  border-radius: 14px;
+}
+
+.etiqueta {
+  color: #2563eb;
+  font-weight: bold;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.bienvenida h2 {
+  margin: 12px 0;
+  color: #14213d;
+}
+
+.bienvenida p {
+  color: #64748b;
+  line-height: 1.5;
+}
+
+.boton-actualizar {
+  background: #2563eb;
+  color: white;
+}
+
+.boton-actualizar:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.seccion-indicadores,
+.seccion-financiera,
+.seccion-modulos {
+  margin-top: 34px;
+}
+
+.seccion-indicadores h2,
+.seccion-financiera h2,
+.seccion-modulos h2 {
+  color: #14213d;
+  font-size: 21px;
+  margin-bottom: 20px;
+}
+
+.cuadricula-indicadores {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 18px;
+}
+
+.indicador {
+  display: flex;
+  flex-direction: column;
+
+  padding: 24px;
+
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.indicador span {
+  font-size: 14px;
+  color: #475569;
+}
+
+.indicador strong {
+  margin: 18px 0;
+
+  color: #14213d;
+  font-size: 36px;
+}
+
+.indicador small {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.texto-verde {
+  color: #15803d !important;
+}
+
+.texto-azul {
+  color: #2563eb !important;
+}
+
+.texto-rojo {
+  color: #b91c1c !important;
+}
+
+.cuadricula-financiera {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 20px;
+}
+
+.tarjeta-financiera {
+  padding: 28px;
+
+  background: #142b50;
+  border-radius: 14px;
+  color: white;
+}
+
+.tarjeta-financiera span {
+  display: block;
+  color: #cbd5e1;
+  font-size: 14px;
+}
+
+.tarjeta-financiera strong {
+  display: block;
+  margin: 20px 0;
+
+  font-size: clamp(24px, 4vw, 34px);
+  overflow-wrap: anywhere;
+}
+
+.tarjeta-financiera p {
+  color: #cbd5e1;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.nota-financiera {
+  margin-top: 16px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.cuadricula-modulos {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 18px;
+}
+
+.modulo {
+  padding: 24px;
+
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.modulo h3 {
+  color: #173b70;
+  margin-top: 0;
+}
+
+.modulo p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.modulo span {
+  display: inline-block;
+  margin-top: 12px;
+
+  padding: 6px 10px;
+
+  background: #eff6ff;
+  color: #1d4ed8;
+
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.estado-informativo,
+.estado-error {
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: 10px;
+}
+
+.estado-informativo {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.estado-error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+@media (max-width: 600px) {
+  .contenedor-panel {
+    padding: 14px;
+  }
+
+  .encabezado-panel,
+  .bienvenida {
+    padding: 20px;
+  }
+
+  .encabezado-panel h1 {
+    font-size: 19px;
+  }
+
+  .enlace-modulo {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 10px 15px;
+
+    background: #2563eb;
+    color: white;
+
+    border-radius: 8px;
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .enlace-modulo:hover {
+    background: #1d4ed8;
+  }
+
+  .enlace-modulo:focus-visible {
+    outline: 3px solid #60a5fa;
+    outline-offset: 3px;
+  }
+}

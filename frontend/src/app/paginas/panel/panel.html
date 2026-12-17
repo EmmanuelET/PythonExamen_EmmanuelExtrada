@@ -1,0 +1,308 @@
+<main class="contenedor-panel">
+
+  <header class="encabezado-panel">
+
+    <div class="marca-panel">
+      <div class="logo">RV</div>
+
+      <div>
+        <h1>Sistema de Renta de Vehículos</h1>
+        <p>Panel de administración</p>
+      </div>
+    </div>
+
+    <div class="acciones-encabezado">
+
+      <button
+        type="button"
+        class="boton-salir"
+        (click)="cerrarSesion()"
+      >
+        Cerrar sesión
+      </button>
+
+    </div>
+
+  </header>
+
+  <section class="bienvenida">
+
+    <div>
+      <span class="etiqueta">PANEL PRINCIPAL</span>
+
+      <h2>
+        Bienvenido, {{ nombreEmpleado }}
+      </h2>
+
+      <p>
+        Consulta el estado actual de las operaciones
+        del sistema.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="boton-actualizar"
+      [disabled]="cargando()"
+      (click)="cargarResumen()"
+    >
+      {{ cargando() ? 'Actualizando...' : 'Actualizar datos' }}
+    </button>
+
+  </section>
+
+  @if (cargando()) {
+
+    <section class="estado-informativo" role="status">
+      Cargando indicadores...
+    </section>
+
+  }
+
+  @if (mensajeError()) {
+
+    <section class="estado-error" role="alert">
+      {{ mensajeError() }}
+    </section>
+
+  }
+
+  @if (resumen(); as datos) {
+
+    <section class="seccion-indicadores">
+
+      <h2>Indicadores generales</h2>
+
+      <div class="cuadricula-indicadores">
+
+        <article class="indicador">
+
+          <span>Clientes activos</span>
+
+          <strong>
+            {{ datos.clientesActivos }}
+          </strong>
+
+          <small>Clientes habilitados</small>
+
+        </article>
+
+        <article class="indicador">
+
+          <span>Vehículos activos</span>
+
+          <strong>
+            {{ datos.vehiculosActivos }}
+          </strong>
+
+          <small>Vehículos registrados y activos</small>
+
+        </article>
+
+        <article class="indicador">
+
+          <span>Vehículos disponibles</span>
+
+          <strong class="texto-verde">
+            {{ datos.vehiculosDisponibles }}
+          </strong>
+
+          <small>Disponibles para renta</small>
+
+        </article>
+
+        <article class="indicador">
+
+          <span>Vehículos rentados</span>
+
+          <strong class="texto-azul">
+            {{ datos.vehiculosRentados }}
+          </strong>
+
+          <small>Actualmente ocupados</small>
+
+        </article>
+
+        <article class="indicador">
+
+          <span>Fuera de servicio</span>
+
+          <strong class="texto-rojo">
+            {{ datos.vehiculosFueraDeServicio }}
+          </strong>
+
+          <small>No disponibles para renta</small>
+
+        </article>
+
+        <article class="indicador">
+
+          <span>Rentas activas</span>
+
+          <strong>
+            {{ datos.rentasActivas }}
+          </strong>
+
+          <small>Pendientes de devolución</small>
+
+        </article>
+
+        <article class="indicador">
+
+          <span>Rentas finalizadas</span>
+
+          <strong>
+            {{ datos.rentasFinalizadas }}
+          </strong>
+
+          <small>Operaciones concluidas</small>
+
+        </article>
+
+        <article class="indicador">
+
+          <span>Devoluciones</span>
+
+          <strong>
+            {{ datos.devolucionesRegistradas }}
+          </strong>
+
+          <small>Devoluciones registradas</small>
+
+        </article>
+
+      </div>
+
+    </section>
+
+    <section class="seccion-financiera">
+
+      <h2>Resumen de importes registrados</h2>
+
+      <div class="cuadricula-financiera">
+
+        <article class="tarjeta-financiera">
+
+          <span>Importe total de devoluciones</span>
+
+          <strong>
+            {{ formatearMonto(
+              datos.importeTotalDevoluciones
+            ) }}
+          </strong>
+
+          <p>
+            Suma de los importes finales registrados
+            en las devoluciones.
+          </p>
+
+        </article>
+
+        <article class="tarjeta-financiera">
+
+          <span>Penalizaciones registradas</span>
+
+          <strong>
+            {{ formatearMonto(
+              datos.totalPenalizaciones
+            ) }}
+          </strong>
+
+          <p>
+            Importe correspondiente a penalizaciones
+            por retraso.
+          </p>
+
+        </article>
+
+      </div>
+
+      <p class="nota-financiera">
+        Los importes representan operaciones registradas,
+        no necesariamente pagos cobrados.
+      </p>
+
+    </section>
+
+  }
+
+  <section class="seccion-modulos">
+
+    <h2>Módulos del sistema</h2>
+
+    <div class="cuadricula-modulos">
+
+      <article class="modulo">
+
+        <h3>Clientes</h3>
+
+        <p>
+          Consulta, registro, edición y desactivación
+          de clientes.
+        </p>
+
+        <a
+          routerLink="/clientes"
+          class="enlace-modulo"
+        >
+          Administrar clientes
+        </a>
+
+      </article>
+
+      <article class="modulo">
+
+        <h3>Vehículos</h3>
+
+        <p>
+          Consulta el catálogo, actualiza tarifas
+          y administra la disponibilidad.
+        </p>
+
+        <a routerLink="/vehiculos" class="enlace-modulo">
+          Administrar vehículos
+        </a>
+
+      </article>
+
+      <article class="modulo">
+
+        <h3>Rentas</h3>
+
+        <p>
+          Registra nuevas rentas, consulta operaciones
+          y verifica los vehículos disponibles.
+        </p>
+
+        <a
+          routerLink="/rentas"
+          class="enlace-modulo"
+        >
+          Administrar rentas
+        </a>
+
+      </article>
+
+      <article class="modulo">
+
+        <h3>Devoluciones</h3>
+
+        <p>
+          Finaliza rentas, consulta penalizaciones
+          y actualiza la disponibilidad de vehículos.
+        </p>
+
+        <a
+          routerLink="/devoluciones"
+          class="enlace-modulo"
+        >
+          Administrar devoluciones
+        </a>
+
+      </article>
+
+    </div>
+
+  </section>
+
+</main>
